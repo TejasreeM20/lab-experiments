@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Activity Management Portal">
+    <title>Student Activity Portal</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f2f8f5;
+            color: #304b40;
+        }
+
+        header {
+            background-color: #b8d8c5;
+            color: #244b3a;
+            text-align: center;
+            padding: 22px;
+        }
+
+        nav {
+            background-color: #477b65;
+            padding: 14px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        section {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .events {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        article {
+            background-color: #e6f2eb;
+            padding: 15px;
+            border-left: 4px solid #61977b;
+            border-radius: 6px;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        article a {
+            color: #245d43;
+            font-weight: bold;
+        }
+
+        aside {
+            background-color: #f8f0df;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        form {
+            max-width: 500px;
+            margin: auto;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            box-sizing: border-box;
+            border: 1px solid #a9c8b5;
+            border-radius: 5px;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: auto;
+        }
+
+        fieldset {
+            border: 1px solid #a9c8b5;
+            border-radius: 6px;
+            margin-top: 15px;
+            padding: 12px;
+        }
+
+        fieldset label {
+            display: inline-block;
+            margin-right: 15px;
+        }
+
+        input:focus, select:focus,
+        textarea:focus, button:focus, a:focus {
+            outline: 3px solid #477b65;
+            outline-offset: 2px;
+        }
+
+        button {
+            background-color: #477b65;
+            color: white;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 18px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #315b48;
+        }
+
+        footer {
+            background-color: #b8d8c5;
+            color: #244b3a;
+            text-align: center;
+            padding: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1>KL UNIVERSITY</h1>
+        <p>Student Activity Management Portal</p>
+    </header>
+
+    <!-- Navigation Section -->
+    <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#activities">Activities</a>
+        <a href="#register">Register</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Home Section -->
+        <section id="home">
+            <h2>Welcome to Student Activities!</h2>
+            <p>
+                Explore, Participate and Grow.
+                Discover exciting events and activities
+                happening in our university.
+            </p>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events">
+            <h2>Upcoming Events</h2>
+
+            <div class="events">
+
+                <article>
+                    <h3>Cultural Fest</h3>
+                    <p>Date: November 25, 2026</p>
+                    <p>Time: 6:00 PM</p>
+                    <p>Venue: Main Auditorium</p>
+                    <a href="#register">Register Now</a>
+                </article>
+
+                <article>
+                    <h3>Hackathon 2026</h3>
+                    <p>Date: November 28, 2026</p>
+                    <p>Time: 9:00 AM</p>
+                    <p>Venue: Technology Block</p>
+                    <a href="#register">Register Now</a>
+                </article>
+
+                <article>
+                    <h3>Sports Meet</h3>
+                    <p>Date: December 2, 2026</p>
+                    <p>Time: 8:00 AM</p>
+                    <p>Venue: Sports Ground</p>
+                    <a href="#register">Register Now</a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Activities Section -->
+        <section id="activities">
+            <h2>About Our Activities</h2>
+            <p>
+                Our university provides various activities
+                including cultural festivals, technical
+                workshops, sports and student competitions.
+                These activities help students develop
+                their skills and teamwork.
+            </p>
+        </section>
+
+        <!-- Additional Information -->
+        <aside>
+            <h2>Important Notice</h2>
+            <p>
+                Students are requested to register for
+                upcoming events in advance.
+            </p>
+        </aside>
+
+        <!-- Registration Form -->
+        <section id="register">
+            <h2>Student Registration Form</h2>
+
+            <form action="#" method="post">
+
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name"
+                       placeholder="Enter your name" required>
+
+                <label for="roll">Roll Number:</label>
+                <input type="text" id="roll" name="roll"
+                       placeholder="Enter roll number" required>
+
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email"
+                       placeholder="Enter email address" required>
+
+                <label for="department">Department:</label>
+                <select id="department" name="department" required>
+                    <option value="">Select Department</option>
+                    <option value="CSE">CSE</option>
+                    <option value="ECE">ECE</option>
+                    <option value="EEE">EEE</option>
+                    <option value="Mechanical">Mechanical</option>
+                    <option value="Civil">Civil</option>
+                </select>
+
+                <fieldset>
+                    <legend>Gender:</legend>
+
+                    <label>
+                        <input type="radio" name="gender"
+                               value="Male" required>
+                        Male
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gender"
+                               value="Female">
+                        Female
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Event Preference:</legend>
+
+                    <label>
+                        <input type="radio" name="event"
+                               value="Cultural" required>
+                        Cultural
+                    </label>
+
+                    <label>
+                        <input type="radio" name="event"
+                               value="Technical">
+                        Technical
+                    </label>
+
+                    <label>
+                        <input type="radio" name="event"
+                               value="Sports">
+                        Sports
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Areas of Interest:</legend>
+
+                    <label>
+                        <input type="checkbox" name="interest"
+                               value="Music">
+                        Music
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="interest"
+                               value="Coding">
+                        Coding
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="interest"
+                               value="Sports">
+                        Sports
+                    </label>
+                </fieldset>
+
+                <label for="comments">
+                    Additional Comments:
+                </label>
+
+                <textarea id="comments" name="comments"
+                          rows="4"
+                          placeholder="Enter your comments"></textarea>
+
+                <button type="submit">Register</button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2026 University. All Rights Reserved.</p>
+        <p>Contact Us | Privacy Policy | Help</p>
+    </footer>
+
+</body>
+</html>
