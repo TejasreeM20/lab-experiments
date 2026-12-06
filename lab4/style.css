@@ -1,0 +1,100 @@
+/* Reusable design tokens and light theme */
+:root {
+  color-scheme: light;
+  --primary-color: #246b50;
+  --bg-color: #f3f8f5;
+  --card-bg: #ffffff;
+  --text-color: #24382f;
+  --muted-color: #64766c;
+  --border-color: #dce9e1;
+  --shadow: 0 8px 24px rgba(29, 75, 54, 0.09);
+  --space: 20px;
+}
+ 
+/* Dark theme overrides */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --primary-color: #8bd3ad;
+  --bg-color: #14221b;
+  --card-bg: #20352a;
+  --text-color: #edf7f0;
+  --muted-color: #b5c9bc;
+  --border-color: #385443;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+ 
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px 6%;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+.brand { color: var(--primary-color); font-size: 20px; font-weight: 800; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 22px; }
+nav a { color: var(--text-color); text-decoration: none; font-weight: 600; }
+nav a:hover { color: var(--primary-color); }
+button, a { -webkit-tap-highlight-color: transparent; }
+.theme-toggle {
+  border: 0; border-radius: 22px; padding: 11px 16px;
+  background: var(--primary-color); color: #fff; font-weight: 700; cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+:root[data-theme="dark"] .theme-toggle { color: #14221b; }
+.theme-toggle:hover { transform: translateY(-2px); opacity: 0.9; }
+.container { width: min(1100px, 90%); margin: 38px auto; }
+.welcome { text-align: center; padding: 30px 15px 36px; }
+.eyebrow, .card-label { color: var(--primary-color); font-size: 12px; font-weight: 800; letter-spacing: 1.4px; }
+h1 { margin: 8px 0; font-size: clamp(28px, 4vw, 42px); }
+.welcome p:last-child { color: var(--muted-color); }
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space);
+  container-type: inline-size;
+}
+.card {
+  min-width: 0; padding: 25px; background: var(--card-bg);
+  border: 1px solid var(--border-color); border-radius: 16px;
+  box-shadow: var(--shadow); animation: rise-in 0.65s ease both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.3s ease;
+}
+.card:nth-child(2) { animation-delay: 0.08s; }
+.card:nth-child(3) { animation-delay: 0.16s; }
+.card:nth-child(4) { animation-delay: 0.24s; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(29, 75, 54, 0.16); }
+.card-icon { font-size: 30px; }
+.card-label { margin-bottom: 8px; }
+.card h2 { margin: 8px 0; font-size: 21px; }
+.card p:not(.card-label) { color: var(--muted-color); line-height: 1.6; }
+.card a { color: var(--primary-color); font-weight: 700; text-decoration: none; }
+.card a:hover { text-decoration: underline; }
+/* :has() styles a card when it contains an announcement label */
+.card:has(.card-label) { border-top: 4px solid var(--primary-color); }
+.card.announcement { border-top-color: #d49b35; }
+.tip { text-align: center; color: var(--muted-color); font-size: 13px; margin: 28px 0; }
+footer { text-align: center; padding: 20px; background: var(--card-bg); color: var(--muted-color); border-top: 1px solid var(--border-color); }
+@keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+/* Container query adjusts cards when the dashboard container is narrow */
+@container (max-width: 620px) { .card { padding: 18px; } .card h2 { font-size: 18px; } }
+@media (max-width: 650px) {
+  .site-header { justify-content: center; }
+  .dashboard { grid-template-columns: 1fr; }
+  nav { justify-content: center; }
+}
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
